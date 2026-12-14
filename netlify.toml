@@ -1,0 +1,5 @@
+# Netlify hanya menerbitkan folder peta/ (halaman Peta Jejak Kota).
+# Video .mp4 di repo ini tidak ikut diterbitkan.
+[build]
+  publish = "peta"
+  command = "echo 'tanpa build'"
