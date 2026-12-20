@@ -141,6 +141,9 @@ const KOTA=[
  {nama:"Cilacap",loc:"Jawa Tengah",prov:"Jawa Tengah",pulau:"Jawa",lon:109.01,lat:-7.73,sorot:"Pintu Nusakambangan",cl:1,lb:[-7,9,"end"],reel:R("Dgyj-vTPIoJ"),
   hook:"Pulau bunga para raja yang kini jadi penjara paling ditakuti. Pintunya ada di Cilacap.",
   f:[["Pulau","Nusakambangan."]]},
+ {nama:"Indramayu",loc:"Jawa Barat",prov:"Jawa Barat",pulau:"Jawa",lon:108.32,lat:-6.33,sorot:"Kota Mangga",cl:1,lb:[0,-8,"middle"],reel:R("DhMDGayP6Sg"),
+  hook:"Julukannya Kota Mangga, tapi sawahnya juga juara: Indramayu adalah kabupaten penghasil padi terbesar di Indonesia.",
+  f:[["Sejarah","Menurut Babad Dermayu, Raden Wiralodra dari Bagelen membuka pedukuhan di tepi Cimanuk. Dari nama Nyi Endang Darma (Darma Ayu) lahir nama Dermayu, lalu Indramayu. Hari jadi: 7 Oktober, merujuk 1527."],["Landmark","Tugu Mangga di gerbang kota, kilang Pertamina Balongan (sejak 1994), dan mercusuar besi Belanda tahun 1872 di Laut Jawa."],["Wisata","Pulau Biawak: biawak liar, pasir putih dan terumbu karang, 3-4 jam naik perahu dari Karangsong. Ada juga hutan mangrove Karangsong."],["Kuliner","Pindang gombyang kepala ikan manyung, pedesan entog, dan mangga gedong gincu, harum manis, cengkir."],["Keunikan","Di Jawa Barat, tapi kebanyakan warganya berbahasa Jawa (basa Dermayu). Tarling lahir di sini ±1931, dan nelayan menggelar Nadran tiap tahun."]]},
  {nama:"Jepara",loc:"Jawa Tengah",prov:"Jawa Tengah",pulau:"Jawa",lon:110.67,lat:-6.59,sorot:"Kota Ukir",cl:1,lb:[7,-5,"start"],reel:R("DftV-33viCU"),
   hook:"Jepara bukan cuma terkenal dengan Kota Ukir. Ada sejarah Ratu Kalinyamat, keindahan Karimunjawa, dan kuliner khasnya.",
   f:[["Sejarah","Ratu Kalinyamat."],["Alam","Karimunjawa."],["Julukan","Kota Ukir."]]},
@@ -210,7 +213,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const coord=a=>`${Math.abs(a.lat).toFixed(2)}° ${a.lat<0?"LS":"LU"} · ${a.lon.toFixed(2)}° BT`;
 let sel=Math.max(0,KOTA.findIndex(a=>a.nama==="Palembang")),filter="Semua",query="",view="all";
 /* w = layar lebar, n = layar sempit (bingkai lebih tinggi supaya peta tidak mengecil) */
-const VIEWS={all:{w:[0,0,940,360],n:[130,126,690,264.3]},jateng:{w:[264,256.25,90,34.4],n:[262,244.5,90,56.2]},kalsel:{w:[374.4,185.8,60,23],n:[372,177,64,40]}};
+const VIEWS={all:{w:[0,0,940,360],n:[130,126,690,264.3]},jateng:{w:[260,253,98,37.46],n:[262,244.5,90,56.2]},kalsel:{w:[374.4,185.8,60,23],n:[372,177,64,40]}};
 const narrow=matchMedia("(max-width:700px)");
 const target=v=>VIEWS[v][narrow.matches?"n":"w"];
 
