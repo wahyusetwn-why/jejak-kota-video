@@ -106,7 +106,7 @@ footer{margin-top:28px;font:12px/1.6 var(--f-mono);color:var(--dim);text-align:c
 <div class="bar"><div id="filters" style="display:contents" role="group" aria-label="Filter pulau"></div><span class="spacer"></span><input class="search" id="q" type="search" placeholder="Cari kota…" aria-label="Cari kota" autocomplete="off"></div>
 <div class="grid">
   <div class="mapbox">
-    <div class="maphead"><div class="maptools"><button class="chip" id="zAll" aria-pressed="true">Nusantara</button><button class="chip" id="zJateng" aria-pressed="false" title="Jawa Barat, Jawa Tengah &amp; DI Yogyakarta">Jabar, Jateng &amp; DIY</button><button class="chip" id="zKalsel" aria-pressed="false" title="Kalimantan Selatan">Kalsel</button></div><div class="legend">● kota yang sudah dibahas</div></div>
+    <div class="maphead"><div class="maptools"><button class="chip" id="zAll" aria-pressed="true">Nusantara</button><button class="chip" id="zJateng" aria-pressed="false" title="Jawa Barat, Jawa Tengah &amp; DI Yogyakarta">Jabar, Jateng &amp; DIY</button><button class="chip" id="zKalsel" aria-pressed="false" title="Kalimantan Selatan &amp; Kalimantan Tengah">Kalimantan</button></div><div class="legend">● kota yang sudah dibahas</div></div>
     <svg id="map" class="z-all" viewBox="0 0 940 360" role="img" aria-label="Peta Indonesia dengan titik kota yang sudah dibahas"><g id="base"></g><g id="pins"></g></svg>
   </div>
   <article class="card" id="card" aria-live="polite"></article>
@@ -171,6 +171,9 @@ const KOTA=[
  {nama:"Palembang",loc:"Sumatera Selatan",prov:"Sumatera Selatan",pulau:"Sumatra",lon:104.75,lat:-2.98,sorot:"Kota tertua",lb:[7,3,"start"],reel:R("DgrqMVSxzdL"),
   hook:"Kota tertua di Indonesia ternyata bukan Jakarta. Palembang sudah berdiri lebih dari 1.300 tahun.",
   f:[["Prasasti Kedukan Bukit, 682","Sriwijaya mendirikan pemukiman di sini."],["Benteng Kuto Besak","Pusat pertahanan Kesultanan Palembang Darussalam."],["Jembatan Ampera","Dulu bagian tengahnya bisa diangkat untuk kapal."],["Kuliner","Pempek kapal selam, lenjer, adaan dengan cuko, plus tekwan, model, dan pindang patin."]]},
+ {nama:"Pangkalan Bun",loc:"Kotawaringin Barat, Kalimantan Tengah",prov:"Kalimantan Tengah",pulau:"Kalimantan",lon:111.63,lat:-2.68,sorot:"Gerbang rimba Kalimantan",lb:[7,3,"start"],reel:R("DhNNO17SoRb"),
+  hook:"Di hutan dekat Pangkalan Bun, 13 pemuda melakukan terjun payung pertama Indonesia pada 17 Oktober 1947.",
+  f:[["1806","Sultan Imanuddin membangun istana kayu ulin di tepi Sungai Arut, cikal bakal kota."],["17 Oktober 1947","Dakota dari Yogyakarta menerjunkan 13 pemuda di hutan Sambi, kini hari lahir pasukan khas TNI AU."],["Tanjung Puting","Naik klotok dari Kumai menyusuri Sungai Sekonyer ke Camp Leakey (1971) untuk melihat orangutan liar."],["Kuliner","Coto manggala, soto ayam berisi singkong, plus manggala goreng, bingka, dan amplang Kumai."]]},
  {nama:"Pekalongan",loc:"Jawa Tengah",prov:"Jawa Tengah",pulau:"Jawa",lon:109.68,lat:-6.89,sorot:"Kota Batik Dunia",cl:1,lb:[7,-3,"start"],reel:R("Dfycw1APl3t"),
   hook:"Dikenal sebagai Kota Batik Dunia, Pekalongan menyimpan sejarah, budaya, tempat wisata menarik, hingga kuliner khas.",
   f:[["Julukan","Kota Batik Dunia."],["Isi Reel","Sejarah, budaya, wisata, dan kuliner khas."]]},
@@ -213,7 +216,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const coord=a=>`${Math.abs(a.lat).toFixed(2)}° ${a.lat<0?"LS":"LU"} · ${a.lon.toFixed(2)}° BT`;
 let sel=Math.max(0,KOTA.findIndex(a=>a.nama==="Palembang")),filter="Semua",query="",view="all";
 /* w = layar lebar, n = layar sempit (bingkai lebih tinggi supaya peta tidak mengecil) */
-const VIEWS={all:{w:[0,0,940,360],n:[130,126,690,264.3]},jateng:{w:[260,253,98,37.46],n:[262,244.5,90,56.2]},kalsel:{w:[374.4,185.8,60,23],n:[372,177,64,40]}};
+const VIEWS={all:{w:[0,0,940,360],n:[130,126,690,264.3]},jateng:{w:[260,253,98,37.46],n:[262,244.5,90,56.2]},kalsel:{w:[328,166,116,44.4],n:[330,152,112,70]}};
 const narrow=matchMedia("(max-width:700px)");
 const target=v=>VIEWS[v][narrow.matches?"n":"w"];
 
