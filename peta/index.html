@@ -231,7 +231,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const coord=a=>`${Math.abs(a.lat).toFixed(2)}° ${a.lat<0?"LS":"LU"} · ${a.lon.toFixed(2)}° BT`;
 let sel=Math.max(0,KOTA.findIndex(a=>a.nama==="Palembang")),filter="Semua",query="",view="all";
 /* w = layar lebar, n = layar sempit (bingkai lebih tinggi supaya peta tidak mengecil) */
-const VIEWS={all:{w:[0,0,940,360],n:[100,95,720,275.9]},jateng:{w:[260,253,98,37.46],n:[262,244.5,90,56.2]},kalsel:{w:[328,166,116,44.4],n:[330,152,112,70]}};
+const VIEWS={all:{w:[0,0,940,360],n:[96,86,730,279.7]},jateng:{w:[260,253,98,37.46],n:[262,244.5,90,56.2]},kalsel:{w:[328,166,116,44.4],n:[330,152,112,70]}};
 const narrow=matchMedia("(max-width:700px)");
 const target=v=>VIEWS[v][narrow.matches?"n":"w"];
 
