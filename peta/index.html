@@ -207,6 +207,9 @@ const KOTA=[
  {nama:"Tegal",loc:"Jawa Tengah",prov:"Jawa Tengah",pulau:"Jawa",lon:109.14,lat:-6.87,sorot:"Kampung warteg",cl:1,lb:[-7,-3,"end"],reel:R("Dg8t-RbB4Eo"),
   hook:"Warteg ada di hampir setiap sudut kota besar, dan banyak pemiliknya berasal dari beberapa desa saja di Tegal. Di Tegal sendiri, orang cukup menyebutnya warung nasi.",
   f:[["Kampung warteg","Sidapurna dan Sidakaton (Dukuhturi) serta Cabawan (Kota Tegal): rumahnya megah, ramai saat Lebaran."],["Tegal ada dua","Kota Tegal yang mungil (±40 km², Kota Bahari) dan Kabupaten Tegal yang beribu kota di Slawi."],["Sunan Tegal Arum","Amangkurat I wafat dalam pelarian dari pemberontakan Trunajaya (1677) dan dimakamkan di Tegal Arum."],["Moci","Teh melati dalam poci tanah liat dengan gula batu, harus wasgitel: wangi, panas, sepet, legi, kentel."]]},
+ {nama:"Ternate",loc:"Maluku Utara",prov:"Maluku Utara",pulau:"Maluku",lon:127.38,lat:0.79,sorot:"Pulau cengkih",lb:[7,3,"start"],reel:R("DhU_aO6hSRw"),
+  hook:"Pemandangan di uang seribu lama dilihat dari sini! Pulau gunung api kecil yang pernah jadi rebutan bangsa Eropa gara-gara cengkih.",
+  f:[["Sejarah","Menurut tradisi, sekitar 1250 orang Halmahera pindah ke kaki Gamalama dan lahirlah Kerajaan Ternate, kaya raya berkat cengkih. Tahun 1570 Sultan Khairun dibunuh di benteng Portugis; putranya, Sultan Baabullah, mengepung benteng itu sampai Portugis menyerah dan angkat kaki pada 1575. Baabullah kini Pahlawan Nasional."],["Landmark","Kedaton Kesultanan Ternate (1813) dengan mahkota sultan yang konon rambutnya terus tumbuh, Benteng Oranje yang sempat menjadi pusat VOC sebelum pindah ke Batavia, dan Benteng Tolukko peninggalan Portugis di atas bukit menghadap laut."],["Wisata","Keliling pulau: Batu Angus, hamparan lava Gamalama yang membeku; Danau Tolire, danau kawah hijau yang konon tak bisa dikenai lemparan batu; dan pesisir selatan dengan pemandangan Pulau Maitara dan Tidore seperti di uang seribu lama."],["Kuliner","Papeda yang digulung pakai sumpit dengan ikan kuah kuning, gohu ikan (cakalang mentah dengan jeruk, cabai, kemangi, dan minyak panas), serta air guraka dari jahe dan gula aren bertabur kenari."],["Keunikan","Cengkih Afo di lereng Gamalama disebut-sebut cengkih tertua di dunia (±4 abad). Tahun 1858 Alfred Russel Wallace mengirim surat dari Ternate kepada Charles Darwin berisi gagasan seleksi alam, yang ikut mendorong lahirnya teori evolusi."]]},
  {nama:"Toraja",loc:"Sulawesi Selatan",prov:"Sulawesi Selatan",pulau:"Sulawesi",lon:119.90,lat:-2.97,sorot:"Rambu Solo",lb:[7,3,"start"],reel:R("DgyWajYvSvn"),
   hook:"Di sini, orang meninggal masih tinggal serumah dengan keluarganya. Inilah Toraja, tempat kematian bukan akhir.",
   f:[["Upacara","Rambu Solo."],["Rumah adat","Tongkonan."]]},
@@ -228,7 +231,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const coord=a=>`${Math.abs(a.lat).toFixed(2)}° ${a.lat<0?"LS":"LU"} · ${a.lon.toFixed(2)}° BT`;
 let sel=Math.max(0,KOTA.findIndex(a=>a.nama==="Palembang")),filter="Semua",query="",view="all";
 /* w = layar lebar, n = layar sempit (bingkai lebih tinggi supaya peta tidak mengecil) */
-const VIEWS={all:{w:[0,0,940,360],n:[130,126,690,264.3]},jateng:{w:[260,253,98,37.46],n:[262,244.5,90,56.2]},kalsel:{w:[328,166,116,44.4],n:[330,152,112,70]}};
+const VIEWS={all:{w:[0,0,940,360],n:[100,95,720,275.9]},jateng:{w:[260,253,98,37.46],n:[262,244.5,90,56.2]},kalsel:{w:[328,166,116,44.4],n:[330,152,112,70]}};
 const narrow=matchMedia("(max-width:700px)");
 const target=v=>VIEWS[v][narrow.matches?"n":"w"];
 
